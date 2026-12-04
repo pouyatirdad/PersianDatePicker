@@ -60,14 +60,13 @@ $.fn.datepickerFa = function (y = 0, m = 0) {
             +
             '<div class="ReserveDatePickerItemsLeftDatas" id="dt-table' + randnum + '">'
             +
-            '</div>'
+            '</div>';
 
 
 
         $(this).empty();
         $(this).append(table);
-        $("#month-title" + randnum).html(mos[month]);
-        $("#year-title" + randnum).html(ep(year));
+        $("#month-title" + randnum).html(mos[month] + " " + ep(year));
         $("#dt-table" + randnum).empty();
         var dayCount = 0;
         for (let j = 0; j < 6; j++) {
@@ -123,29 +122,9 @@ $.fn.datepickerFa = function (y = 0, m = 0) {
 
 
 function jalali_day_number(input) {
-    switch (input) {
-        case 0:
-            return 1;
-            break;
-        case 1:
-            return 2;
-            break;
-        case 2:
-            return 3;
-            break;
-        case 3:
-            return 5;
-            break;
-        case 4:
-            return 5;
-            break;
-        case 5:
-            return 6;
-            break;
-        case 6:
-            return 0;
-            break;
-    }
+    // moment.day(): 0=Sunday, 1=Monday, ..., 6=Saturday
+    // Persian week starts on Saturday (شنبه = 0)
+    return (input + 1) % 7;
 }
 
 function persianToEnglish(value) {
